@@ -30,7 +30,7 @@ before the stall keeper closes up.
 - **Keyboard:** arrow keys move a reticle (Shift for fine steps),
   Enter guesses, Esc pauses. The whole game is playable without a mouse.
 - **Stars:** finish fast, clean and hint-free for 3★. Clear a stall to
-  unlock the next; 45 differences and 18 stars wait across the market.
+  unlock the next; 57 differences and 18 stars wait across the market.
 
 Six scenes — Lantern Stall, Dumpling Cart, Tea & Sweets Stand,
 Goldfish & Toys Booth, Flower & Fan Shop and the River Bridge
@@ -51,7 +51,7 @@ the kit's `buildDossier`.
 
 ## Layout
 
-- `game/src/scenes.js` — the six scenes and their 45 differences
+- `game/src/scenes.js` — the six scenes and their 57 differences
 - `game/src/draw.js` — one shared painter; each difference is a small
   conditional branch in the object that owns it, so both panels are
   identical everywhere else

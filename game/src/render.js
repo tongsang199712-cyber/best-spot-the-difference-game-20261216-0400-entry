@@ -3,7 +3,7 @@ import {
   VIEW_W, VIEW_H, SCENE_W, SCENE_H, PANEL_A, PANEL_B, LENS_R, LENS_ZOOM,
   LOW_TIME_S, FONT, PALETTE as P, clamp, formatClock,
 } from './config.js';
-import { SCENES } from './scenes.js';
+import { SCENES, TOTAL_DIFFS } from './scenes.js';
 import { drawScene, drawFoundRing } from './draw.js';
 import { currentScene, remainingCount, totalStars, totalBestTime } from './state.js';
 
@@ -73,6 +73,21 @@ function rr(ctx, x, y, w, h, r) {
 
 function text(ctx, str, x, y, size, color, align = 'left', weight = '700') {
   ctx.font = weight + ' ' + size + 'px ' + FONT;
+  ctx.fillStyle = color;
+  ctx.textAlign = align;
+  ctx.textBaseline = 'middle';
+  ctx.fillText(str, x, y);
+}
+
+// Like text(), but shrinks the font until the string fits maxW, so long
+// labels (the counter chip, map card titles) never spill past their box.
+function fitText(ctx, str, x, y, size, color, align, weight, maxW) {
+  let s = size;
+  ctx.font = weight + ' ' + s + 'px ' + FONT;
+  while (s > 9 && ctx.measureText(str).width > maxW) {
+    s -= 1;
+    ctx.font = weight + ' ' + s + 'px ' + FONT;
+  }
   ctx.fillStyle = color;
   ctx.textAlign = align;
   ctx.textBaseline = 'middle';
@@ -259,8 +274,8 @@ function drawHud(ctx, state, now) {
   ctx.fillStyle = '#d98a1f';
   ctx.fillRect(chipX + chipW / 2, chipY, chipW / 2, chipH);
   ctx.restore();
-  text(ctx, 'FOUND ' + state.found.length, chipX + chipW / 4, chipY + chipH / 2 + 1, 25, '#ffffff', 'center', '900');
-  text(ctx, 'STILL HIDING ' + remainingCount(state), chipX + (chipW * 3) / 4, chipY + chipH / 2 + 1, 25, '#ffffff', 'center', '900');
+  fitText(ctx, 'FOUND ' + state.found.length, chipX + chipW / 4, chipY + chipH / 2 + 1, 25, '#ffffff', 'center', '900', chipW / 2 - 14);
+  fitText(ctx, 'STILL HIDING ' + remainingCount(state), chipX + (chipW * 3) / 4, chipY + chipH / 2 + 1, 25, '#ffffff', 'center', '900', chipW / 2 - 14);
   // timer
   const frac = clamp(state.timeLeft / scene.timeLimit, 0, 1);
   const low = state.timeLeft <= LOW_TIME_S;
@@ -350,7 +365,7 @@ function drawPlay(ctx, state, now, t) {
 
 function drawMap(ctx, state, now, t) {
   text(ctx, 'Lantern Market', 640, 78, 58, P.cream, 'center', '900');
-  text(ctx, 'Spot the difference · six stalls, 45 secrets', 640, 124, 21, P.amberSoft, 'center', '700');
+  text(ctx, 'Spot the difference · six stalls, ' + TOTAL_DIFFS + ' secrets', 640, 124, 21, P.amberSoft, 'center', '700');
   text(ctx, '★ ' + totalStars(state) + ' / 18', 640, 160, 20, P.gold, 'center', '800');
   SCENES.forEach((scene, i) => {
     const card = mapCardRect(i);
@@ -372,7 +387,7 @@ function drawMap(ctx, state, now, t) {
     drawScene(mini.getContext('2d'), scene, false, t);
     ctx.drawImage(mini, card.x + 14, card.y + 14, 120, 104);
     ctx.restore();
-    text(ctx, scene.name, card.x + 148, card.y + 34, scene.name.length > 15 ? 16 : 20, locked ? '#8d9ac4' : P.cream, 'left', '800');
+    fitText(ctx, scene.name, card.x + 148, card.y + 34, 20, locked ? '#8d9ac4' : P.cream, 'left', '800', card.w - 160);
     drawDifficultyDots(ctx, card.x + 152, card.y + 60, scene.difficulty);
     text(ctx, scene.diffs.length + ' differences · ' + formatClock(scene.timeLimit), card.x + 148, card.y + 86, 14, '#aeb9dd', 'left', '600');
     if (locked) {
@@ -384,7 +399,7 @@ function drawMap(ctx, state, now, t) {
       text(ctx, best ? 'Best ' + formatClock(best) : 'Not cleared yet', card.x + 148, card.y + 152, 14, P.amberSoft, 'left', '700');
     }
   });
-  text(ctx, 'Click a stall to start hunting. Wrong clicks cost 3 seconds; hints cost 5.', 640, 678, 16, '#aeb9dd', 'center', '600');
+  text(ctx, 'Click a stall to start hunting. Wrong clicks cost 3 seconds; hints cost 5. · v2', 640, 678, 16, '#aeb9dd', 'center', '600');
 }
 
 function drawOverlayCard(ctx, title, lines) {
@@ -433,7 +448,7 @@ function drawGameWin(ctx, state, now, t) {
   text(ctx, 'The whole market, solved!', 640, 218, 36, P.cream, 'center', '900');
   drawStars(ctx, 596, 282, Math.min(3, Math.ceil(totalStars(state) / 6)), 26);
   text(ctx, '★ ' + totalStars(state) + ' / 18 stars', 640, 340, 28, P.gold, 'center', '900');
-  text(ctx, 'All 45 differences found across six stalls', 640, 386, 20, '#cdd7f5', 'center', '700');
+  text(ctx, 'All ' + TOTAL_DIFFS + ' differences found across six stalls', 640, 386, 20, '#cdd7f5', 'center', '700');
   text(ctx, 'Best total time ' + formatClock(totalBestTime(state)), 640, 422, 19, P.amberSoft, 'center', '700');
   SCENES.forEach((scene, i) => {
     text(ctx, scene.name, 460, 458 + i * 0, 1, 'rgba(0,0,0,0)', 'left');

@@ -13,7 +13,7 @@ export function applyShot(state, name, now) {
   state.frozenT = 2.4;
   if (name === 'cover') {
     startScene(state, 2, now);
-    preFind(state, ['s3-1', 's3-2', 's3-3', 's3-4'], now);
+    preFind(state, ['s3-1', 's3-2', 's3-3', 's3-4', 's3-9'], now);
     state.timeLeft = 96;
     state.hintsLeft = 2;
     state.hintsUsed = 1;
@@ -30,7 +30,7 @@ export function applyShot(state, name, now) {
     state.sceneIndex = 2;
   } else if (name === 'hard') {
     startScene(state, 5, now);
-    preFind(state, ['s6-1', 's6-2', 's6-3', 's6-4', 's6-6', 's6-7'], now);
+    preFind(state, ['s6-1', 's6-2', 's6-3', 's6-4', 's6-6', 's6-7', 's6-8', 's6-9'], now);
     state.timeLeft = 14;
     state.hintsLeft = 1;
     state.hintsUsed = 2;
@@ -39,7 +39,7 @@ export function applyShot(state, name, now) {
     state.toast = { text: 'Found: a bridge lamp turned rose', startedAt: now };
   } else if (name === 'win') {
     startScene(state, 5, now);
-    preFind(state, ['s6-1', 's6-2', 's6-3', 's6-4', 's6-5', 's6-6', 's6-7', 's6-8'], now);
+    preFind(state, ['s6-1', 's6-2', 's6-3', 's6-4', 's6-5', 's6-6', 's6-7', 's6-8', 's6-9', 's6-10'], now);
     state.timeLeft = 61;
     state.hintsUsed = 0;
     state.misclicks = 1;

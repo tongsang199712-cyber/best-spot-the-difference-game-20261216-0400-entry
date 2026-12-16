@@ -358,12 +358,12 @@ function drawTulip(ctx, x, y, color) {
   poly(ctx, [[x - 8, y - 12], [x - 8, y + 6], [x, y + 11], [x + 8, y + 6], [x + 8, y - 12], [x + 3, y - 6], [x, y - 13], [x - 3, y - 6]], color);
 }
 
-function drawFan(ctx, x, y, r, dotRows) {
+function drawFan(ctx, x, y, r, dotRows, fill) {
   ctx.beginPath();
   ctx.moveTo(x, y);
   ctx.arc(x, y, r, Math.PI * 1.12, Math.PI * 1.88);
   ctx.closePath();
-  ctx.fillStyle = '#f3d9a4';
+  ctx.fillStyle = fill || '#f3d9a4';
   ctx.fill();
   ctx.strokeStyle = OUTLINE;
   ctx.lineWidth = 2;
@@ -420,7 +420,7 @@ function paintLanternStall(ctx, v, t) {
   rect(ctx, 104, 372, 392, 16, P.wood);
   rect(ctx, 116, 388, 368, 52, P.woodDark);
   drawLantern(ctx, 300, 92, 26, v ? P.teal : P.vermilion, t, 0); // s1-1 top lantern
-  drawLantern(ctx, 168, 216, 22, P.amber, t, 1.3);
+  drawLantern(ctx, 168, 216, 22, v ? P.green : P.amber, t, 1.3); // s1-8 side lantern
   drawLantern(ctx, 238, 236, 19, '#f2789f', t, 2.6);
   drawLantern(ctx, 368, 236, 19, '#ffd28a', t, 3.9);
   drawLantern(ctx, 436, 216, 22, P.vermilion, t, 5.2);
@@ -429,7 +429,7 @@ function paintLanternStall(ctx, v, t) {
   // counter goods
   drawJar(ctx, 330, 352, 34, 40, '#e88ca0', 5);
   drawJar(ctx, 380, 356, 28, 34, '#8fd0c5', 4);
-  drawCup(ctx, 150, 362, P.cream);
+  drawCup(ctx, 150, 362, v ? P.teal : P.cream); // s1-9 counter cup
   drawCup(ctx, 182, 362, '#a8c8ec');
   drawCrate(ctx, 414, 330, 44, 34, '#9a6a3f');
   // crate stack left; top crate is s1-2
@@ -525,7 +525,8 @@ function paintDumplingCart(ctx, v, t) {
   circle(ctx, 304, 319, 5, P.cream);
   // dumpling tray + jars
   fillRound(ctx, 352, 296, 74, 12, 5, '#d9b77c');
-  for (let i = 0; i < 4; i++) {
+  const trayDumplings = v ? 3 : 4; // s2-8 tray count
+  for (let i = 0; i < trayDumplings; i++) {
     ctx.beginPath();
     ctx.ellipse(364 + i * 17, 294, 8, 6, 0, Math.PI, 0);
     ctx.fillStyle = '#f7ecd2';
@@ -573,7 +574,7 @@ function paintDumplingCart(ctx, v, t) {
   // vendor + extras
   drawPerson(ctx, 150, 268, P.vermilionDeep, '#e8b98a', '#f3e3bd');
   drawLantern(ctx, 120, 160, 16, P.amber, t, 0.7);
-  drawLantern(ctx, 540, 262, 15, '#f2789f', t, 2.1);
+  drawLantern(ctx, 540, 262, 15, v ? P.teal : '#f2789f', t, 2.1); // s2-9 side lantern
   drawCrate(ctx, 40, 452, 46, 34, '#8a5c33');
   glow(ctx, 290, 470, 200, 'rgba(255,179,71,0.3)', 0.3);
 }
@@ -681,14 +682,14 @@ function paintTeaSweets(ctx, v, t) {
   fillRound(ctx, 120, 392, 90, 10, 5, '#d9b77c');
   for (let i = 0; i < 5; i++) circle(ctx, 134 + i * 16, 388, 7, i % 2 ? '#f2a7c3' : '#f6d365');
   drawLantern(ctx, 96, 210, 15, P.amber, t, 1.1);
-  drawLantern(ctx, 512, 268, 14, '#f2789f', t, 2.9);
+  drawLantern(ctx, 512, 268, 14, v ? P.amber : '#f2789f', t, 2.9); // s3-10 pink lantern
   drawCrate(ctx, 70, 452, 48, 34, '#8a5c33');
   drawCrate(ctx, 486, 456, 44, 30, '#9a6a3f');
   // potted plant
   poly(ctx, [[410, 470], [446, 470], [440, 496], [416, 496]], P.vermilionDeep);
   line(ctx, 428, 470, 428, 444, '#3f8f4f', 4);
   drawFlower(ctx, 418, 440, '#f2a7c3', P.gold, 9);
-  drawFlower(ctx, 438, 436, '#f6d365', P.vermilion, 8);
+  drawFlower(ctx, 438, 436, v ? '#ffffff' : '#f6d365', P.vermilion, 8); // s3-9 potted flower
   drawPerson(ctx, 380, 300, P.plum, '#e8b98a', '#f3e3bd');
 }
 
@@ -773,7 +774,7 @@ function paintGoldfishToys(ctx, v, t) {
     ctx.stroke();
   };
   smallBowl(196, 180, '#f08c3c');
-  smallBowl(392, 180, '#8fd0c5');
+  smallBowl(392, 180, v ? '#f6d365' : '#8fd0c5'); // s4-9 side fish
   // plush bear; s4-4 ear bow
   circle(ctx, 436, 258, 13, '#b07a4a');
   circle(ctx, 484, 258, 13, '#b07a4a');
@@ -810,7 +811,7 @@ function paintGoldfishToys(ctx, v, t) {
     ctx.stroke();
   }
   // toys on shelf + ground
-  circle(ctx, 210, 356, 16, P.vermilion);
+  circle(ctx, 210, 356, 16, v ? P.teal : P.vermilion); // s4-8 toy ball
   ctx.beginPath();
   ctx.arc(210, 356, 16, 0.4, 2.4);
   ctx.strokeStyle = P.cream;
@@ -852,7 +853,7 @@ function paintFlowerFan(ctx, v, t) {
   ctx.stroke();
   drawGlyphColumn(ctx, 520, 140, ['wave', v ? 'star' : 'bar', 'dot'], P.tealDeep);
   // wall fans
-  drawFan(ctx, 110, 180, 40, 2);
+  drawFan(ctx, 110, 180, 40, 2, v ? '#f2a7c3' : undefined); // s5-9 wall fan
   drawFan(ctx, 420, 168, 34, 2);
   // center fan; s5-2 dot rows, s5-6 tassel
   drawFan(ctx, 300, 292, 78, v ? 2 : 3);
@@ -893,7 +894,7 @@ function paintFlowerFan(ctx, v, t) {
   line(ctx, 440, 310, 440, 322, '#3f8f4f', 3);
   // counter, ground petal s5-8, extras
   rect(ctx, 150, 396, 300, 12, P.wood);
-  drawCup(ctx, 190, 386, P.cream);
+  drawCup(ctx, 190, 386, v ? '#f2a7c3' : P.cream); // s5-10 counter cup
   drawJar(ctx, 380, 380, 30, 34, '#f2a7c3', 4);
   if (!v) {
     ctx.beginPath();
@@ -931,7 +932,7 @@ function paintRiverBridge(ctx, v, t) {
     circle(ctx, cx, cy, 3.4, '#fff3c9');
   };
   burst(110, 100, 34, v ? 6 : 8, '#f2789f');
-  burst(250, 70, 20, 7, '#8fd0c5');
+  burst(250, 70, 20, v ? 5 : 7, '#8fd0c5'); // s6-10 teal firework
   burst(430, 96, 16, 6, '#f6d365');
   drawRooftops(ctx, 270);
   // river
@@ -999,7 +1000,7 @@ function paintRiverBridge(ctx, v, t) {
     if (patched) rect(ctx, x + 12, y - 30, 13, 13, P.vermilion);
     drawLantern(ctx, x - 30, y - 12, 8, P.amber, t, x * 0.01);
   };
-  boat(150, 398, '#f3e3bd', false);
+  boat(150, 398, v ? '#f2a7c3' : '#f3e3bd', false); // s6-9 left sail
   boat(440, 388, '#f6d365', v); // s6-6 sail patch
   // boat lantern reflection; s6-2
   if (!v) {
